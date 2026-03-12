@@ -1,6 +1,24 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { defaultConfig } from '../weddingConfig';
 import type { WeddingConfig } from '../weddingConfig';
+
+function loadFromStorage(): WeddingConfig {
+  try {
+    const saved = localStorage.getItem('weddingConfig');
+    if (saved) {
+      const parsed = JSON.parse(saved) as Partial<WeddingConfig>;
+      return {
+        ...defaultConfig,
+        ...parsed,
+        palace: { ...defaultConfig.palace, ...(parsed.palace ?? {}) },
+        southIndian: { ...defaultConfig.southIndian, ...(parsed.southIndian ?? {}) },
+      };
+    }
+  } catch {
+    // ignore malformed localStorage
+  }
+  return defaultConfig;
+}
 
 interface WeddingContextValue {
   config: WeddingConfig;
@@ -15,22 +33,23 @@ const WeddingContext = createContext<WeddingContextValue>({
 });
 
 export function WeddingProvider({ children }: { children: React.ReactNode }) {
-  const [config, setConfig] = useState<WeddingConfig>(() => {
-    try {
-      const saved = localStorage.getItem('weddingConfig');
-      if (saved) {
-        const parsed = JSON.parse(saved) as Partial<WeddingConfig>;
-        return { ...defaultConfig, ...parsed };
-      }
-    } catch {
-      // ignore malformed localStorage
-    }
-    return defaultConfig;
-  });
+  const [config, setConfig] = useState<WeddingConfig>(loadFromStorage);
 
   useEffect(() => {
     localStorage.setItem('weddingConfig', JSON.stringify(config));
   }, [config]);
+
+  // Sync across browser tabs when localStorage changes in another tab
+  const handleStorage = useCallback((e: StorageEvent) => {
+    if (e.key === 'weddingConfig') {
+      setConfig(loadFromStorage());
+    }
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, [handleStorage]);
 
   const resetConfig = () => {
     setConfig(defaultConfig);

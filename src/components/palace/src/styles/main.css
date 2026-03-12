@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "./framer.css";
+
+/* Fix: Framer targets #main, Vite uses #root */
+html, body, #root {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@theme {
+  --color-teal: #45a086;
+  --color-gold: rgb(231, 147, 0);
+  --color-orange: rgb(248, 104, 0);
+  --color-olive: rgb(105, 107, 54);
+  --color-cream: rgb(218, 220, 163);
+  --color-peach: rgb(251, 237, 226);
+  --color-ink: #050505;
+
+  --font-cormorant: "Cormorant", serif;
+  --font-cormorant-upright: "Cormorant Upright", serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-gotu: "Gotu", sans-serif;
+}
+
+@import './responsive-fixes.css';

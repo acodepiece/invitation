@@ -1,96 +1,128 @@
 import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import templeBg from '../../assets/temple.jpg';
 import Hero from './Hero';
 import Blessings from './Blessings';
-import Events from './Events';
+import Venues from './Venues';
+import Timeline from './Timeline';
 import Story from './Story';
-import Info from './Info';
+import Accommodation from './Accommodation';
+import DressCode from './DressCode';
+import Footer from './Footer';
+
+interface VenueItem {
+  label: string;
+  name: string;
+  location: string;
+  note?: string;
+  mapLink?: string;
+}
+
+interface TimelineEvent {
+  time: string;
+  title: string;
+  subtitle?: string;
+}
+
+interface HotelItem {
+  name: string;
+  location: string;
+  tag?: string;
+  note?: string;
+}
 
 interface CityTemplateProps {
-  // Hero props
+  // Hero
   coupleName1?: string;
   coupleName2?: string;
   heroSubtitle?: string;
   heroBackgroundImage?: string;
-  
-  // Blessings props
+
+  // Blessings
   ganeshMantra?: string;
   withBlessingsOf?: string;
   brideParents?: string;
   groomParents?: string;
   brideName?: string;
   groomName?: string;
-  brideMother?: string;
-  brideFather?: string;
-  
-  // Events props
-  events?: Array<{
-    title: string;
-    date: string;
-    venue: string;
-    time: string;
-    mapLink: string;
-  }>;
-  eventsSectionTitle?: string;
-  
-  // Story props
+
+  // Venues
+  venues?: VenueItem[];
+
+  // Timeline / Programme
+  timelineEvents?: TimelineEvent[];
+  weddingDate?: string;
+
+  // Story
   storyTitle?: string;
   storyDescription?: string;
   storyImageSrc?: string;
-  
-  // Info props
-  rsvpTitle?: string;
-  rsvpDescription?: string;
-  whatsappNumber?: string;
-  whatsappMessage?: string;
-  thingsToKnowTitle?: string;
+
+  // Accommodation
+  hotels?: HotelItem[];
+  airportCode?: string;
+  airportName?: string;
+  airportDistanceNote?: string;
+  airportShuttleNote?: string;
+
+  // Dress Code
+  dressCodeLadies?: string[];
+  dressCodeGents?: string[];
+  dressCodeColors?: string[];
+  dressCodePaletteNote?: string;
+
+  // Footer
   hashtag?: string;
-  hashtagDescription?: string;
-  weather?: string;
-  weatherDescription?: string;
+  footerTagline?: string;
 }
 
 export default function CityTemplate({
   // Hero
-  coupleName1 = "ABHISHEK",
-  coupleName2 = "KANIKA",
-  heroSubtitle = "City Template Replica",
-  heroBackgroundImage = "https://images.unsplash.com/photo-1583089892943-e02e5bb98bc1?q=80&w=2000&auto=format&fit=crop",
-  
+  coupleName1 = "SIDDHARTH",
+  coupleName2 = "ANJALI",
+  heroSubtitle = "Siddharth weds Anjali",
+  heroBackgroundImage = templeBg,
+
   // Blessings
   ganeshMantra = "ॐ श्री गणेशाय नम",
-  withBlessingsOf = "With the heavenly blessings of",
-  brideParents = "Mrs. Reena & Mr. Rajiv Kapoor",
-  groomParents = "Smt. Lata Devi & Sm. Kamal Kapoor",
-  brideName = "Kanika",
-  groomName = "Abhishek",
-  brideMother = "Mrs. Shalini",
-  brideFather = "Mr. Aakash Mittal",
-  
-  // Events
-  events,
-  eventsSectionTitle = "On the following events",
-  
+  withBlessingsOf = "With the blessings of",
+  brideParents = "",
+  groomParents = "",
+  brideName = "",
+  groomName = "",
+
+  // Venues
+  venues,
+
+  // Timeline
+  timelineEvents,
+  weddingDate,
+
   // Story
   storyTitle = "meet the<br/>bride and groom",
-  storyDescription = "We are both so delighted that you are able to join us in celebrating what we hope will be one of the happiest days of our lives. The affection shown to us by so many people since our roka has been incredibly moving.",
-  storyImageSrc = "https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=1000&auto=format&fit=crop",
-  
-  // Info
-  rsvpTitle = "Please RSVP",
-  rsvpDescription = "Kindly let us know if you'll be able to join us in our celebrations.",
-  whatsappNumber = "1234567890",
-  whatsappMessage = "Hello! I am RSVPing for the wedding!",
-  thingsToKnowTitle = "Things to know",
-  hashtag = "#abkan",
-  hashtagDescription = "While posting photos on social media please use the hashtag",
-  weather = "Weather",
-  weatherDescription = "It will be mostly sunny with temperature reaching a pleasant 25°C. Light evening jackets are recommended."
+  storyDescription = "We are both so delighted that you are able to join us in celebrating what we hope will be one of the happiest days of our lives.",
+  storyImageSrc,
+
+  // Accommodation
+  hotels,
+  airportCode,
+  airportName,
+  airportDistanceNote,
+  airportShuttleNote,
+
+  // Dress Code
+  dressCodeLadies,
+  dressCodeGents,
+  dressCodeColors,
+  dressCodePaletteNote,
+
+  // Footer
+  hashtag,
+  footerTagline,
 }: CityTemplateProps) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Initialize Lenis for smooth scrolling
     lenisRef.current = new Lenis({
       lerp: 0.08,
       smoothWheel: true,
@@ -111,43 +143,61 @@ export default function CityTemplate({
     };
   }, []);
 
+  const showDressCode = (dressCodeLadies?.filter(Boolean).length ?? 0) > 0
+    || (dressCodeGents?.filter(Boolean).length ?? 0) > 0;
+
+  const showAccommodation = (hotels?.length ?? 0) > 0 || airportCode || airportName;
+
   return (
-    <div className="min-h-screen font-sans selection:bg-stone-300 selection:text-stone-900 bg-stone-50">
-      <Hero 
+    <div className="min-h-screen font-sans selection:bg-stone-300 selection:text-stone-900" style={{ backgroundColor: '#FCF8F2' }}>
+      <Hero
         coupleName1={coupleName1}
         coupleName2={coupleName2}
         subtitle={heroSubtitle}
         backgroundImage={heroBackgroundImage}
       />
-      <Blessings 
+      <Blessings
         ganeshMantra={ganeshMantra}
         withBlessingsOf={withBlessingsOf}
         brideParents={brideParents}
         groomParents={groomParents}
         brideName={brideName}
         groomName={groomName}
-        brideMother={brideMother}
-        brideFather={brideFather}
       />
-      <Events 
-        events={events}
-        sectionTitle={eventsSectionTitle}
-      />
-      <Story 
+      {venues && venues.length > 0 && (
+        <Venues venues={venues} sectionTitle="Our Venues" />
+      )}
+      {timelineEvents && timelineEvents.length > 0 && (
+        <Timeline events={timelineEvents} weddingDate={weddingDate} sectionTitle="The Programme" />
+      )}
+      <Story
         title={storyTitle}
         description={storyDescription}
         imageSrc={storyImageSrc}
       />
-      <Info 
-        rsvpTitle={rsvpTitle}
-        rsvpDescription={rsvpDescription}
-        whatsappNumber={whatsappNumber}
-        whatsappMessage={whatsappMessage}
-        thingsToKnowTitle={thingsToKnowTitle}
+      {showAccommodation && (
+        <Accommodation
+          hotels={hotels}
+          airportCode={airportCode}
+          airportName={airportName}
+          airportDistanceNote={airportDistanceNote}
+          airportShuttleNote={airportShuttleNote}
+        />
+      )}
+      {showDressCode && (
+        <DressCode
+          ladies={dressCodeLadies}
+          gents={dressCodeGents}
+          colors={dressCodeColors}
+          paletteNote={dressCodePaletteNote}
+        />
+      )}
+      <Footer
+        groomName={groomName}
+        brideName={brideName}
+        tagline={footerTagline}
         hashtag={hashtag}
-        hashtagDescription={hashtagDescription}
-        weather={weather}
-        weatherDescription={weatherDescription}
+        weddingDate={weddingDate}
       />
     </div>
   );

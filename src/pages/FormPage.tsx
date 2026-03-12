@@ -1,9 +1,9 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Plus, Trash2, ChevronRight, Check, Users, MapPin, Calendar, Hotel, BookOpen, Shirt, PlaneTakeoff, ArrowLeft, Send, Sun, Moon, Sparkles } from 'lucide-react';
+import { Plus, Trash2, ChevronRight, Check, Users, MapPin, Calendar, Hotel, BookOpen, Shirt, PlaneTakeoff, ArrowLeft, Send, Sun, Moon, Sparkles, LayoutTemplate, Building2 } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
-import type { EventConfig, HotelConfig, StoryConfig, VenueConfig } from '../weddingConfig';
+import type { EventConfig, HotelConfig, PalaceEventConfig, SouthIndianConfig, StoryConfig, VenueConfig } from '../weddingConfig';
 
 // ─── Admin Panel Design System (Light & Dark) ───────────────────────────────
 
@@ -278,29 +278,74 @@ function AddButton({ onClick, label }: { onClick: () => void; label: string }) {
 
 function CoupleStep() {
   const { config, setConfig } = useWedding();
-  const set = (key: keyof typeof config) => (val: string) =>
-    setConfig((prev) => ({ ...prev, [key]: val }));
+
+  const setGroom = useCallback((val: string) => {
+    setConfig((prev) => ({ ...prev, groom: val }));
+  }, [setConfig]);
+
+  const setBride = useCallback((val: string) => {
+    setConfig((prev) => ({ ...prev, bride: val }));
+  }, [setConfig]);
+
+  const setDate = useCallback((val: string) => {
+    setConfig((prev) => ({ ...prev, date: val }));
+  }, [setConfig]);
+
+  const setCeremonyTime = useCallback((val: string) => {
+    setConfig((prev) => ({ ...prev, ceremonyTime: val }));
+  }, [setConfig]);
+
+  const setCity = useCallback((val: string) => {
+    setConfig((prev) => ({ ...prev, city: val }));
+  }, [setConfig]);
+
+  const setState = useCallback((val: string) => {
+    setConfig((prev) => ({ ...prev, state: val }));
+  }, [setConfig]);
+
+  const setGroomParents = useCallback((val: string) => {
+    setConfig((prev) => ({ ...prev, groomParents: val }));
+  }, [setConfig]);
+
+  const setBrideParents = useCallback((val: string) => {
+    setConfig((prev) => ({ ...prev, brideParents: val }));
+  }, [setConfig]);
+
+  const setGroomFamilyBlessing = useCallback((val: string) => {
+    setConfig((prev) => ({ ...prev, groomFamilyBlessing: val }));
+  }, [setConfig]);
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
       <Field label="Groom's Full Name" hint="First and Last Name">
-        <Input value={config.groom} onChange={set('groom')} placeholder="e.g. Rajesh Kumar" />
+        <Input key="groom" value={config.groom} onChange={setGroom} placeholder="e.g. Rajesh Kumar" />
       </Field>
       <Field label="Bride's Full Name" hint="First and Last Name">
-        <Input value={config.bride} onChange={set('bride')} placeholder="e.g. Priya Sharma" />
+        <Input key="bride" value={config.bride} onChange={setBride} placeholder="e.g. Priya Sharma" />
       </Field>
       <Field label="Wedding Date">
-        <Input value={config.date} onChange={set('date')} type="date" />
+        <Input key="date" value={config.date} onChange={setDate} type="date" />
       </Field>
       <Field label="Ceremony Time" hint="24-hour format (e.g. 16:00:00)">
-        <Input value={config.ceremonyTime} onChange={set('ceremonyTime')} placeholder="16:00:00" />
+        <Input key="ceremonyTime" value={config.ceremonyTime} onChange={setCeremonyTime} placeholder="16:00:00" />
       </Field>
       <Field label="City">
-        <Input value={config.city} onChange={set('city')} placeholder="e.g. Mahabalipuram" />
+        <Input key="city" value={config.city} onChange={setCity} placeholder="e.g. Mahabalipuram" />
       </Field>
       <Field label="State">
-        <Input value={config.state} onChange={set('state')} placeholder="e.g. Tamil Nadu" />
+        <Input key="state" value={config.state} onChange={setState} placeholder="e.g. Tamil Nadu" />
       </Field>
+      <Field label="Groom's Parents" hint='e.g. "Mrs. X & Mr. Y"'>
+        <Input key="groomParents" value={config.groomParents} onChange={setGroomParents} placeholder="e.g. Mrs. Reena & Mr. Rajiv Kapoor" />
+      </Field>
+      <Field label="Bride's Parents" hint='e.g. "Mrs. X & Mr. Y"'>
+        <Input key="brideParents" value={config.brideParents} onChange={setBrideParents} placeholder="e.g. Mrs. Shalini & Mr. Aakash Mittal" />
+      </Field>
+      <div className="sm:col-span-2">
+        <Field label="Family Blessing" hint="Senior family members' names shown above parents">
+          <Input key="groomFamilyBlessing" value={config.groomFamilyBlessing} onChange={setGroomFamilyBlessing} placeholder="e.g. Smt. Lata Devi & Sm. Kamal Kapoor" />
+        </Field>
+      </div>
     </div>
   );
 }
@@ -564,6 +609,112 @@ function DressCodeStep() {
           placeholder="Please avoid all-white or all-black outfits..."
         />
       </Field>
+
+      {/* ── South Indian Template Colours ── */}
+      <div className="mt-6 pt-6 border-t a-border-light">
+        <h3 className="text-sm font-semibold a-text-main mb-1 transition-colors">South Indian Template Colours</h3>
+        <p className="text-xs a-text-muted mb-4 transition-colors">Choose a colour palette for the South Indian invitation template.</p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+          {PALETTE_PRESETS.map((p) => {
+            const isSelected = config.southIndian.colorPalette === p.key;
+            return (
+              <button
+                key={p.key}
+                onClick={() =>
+                  setConfig((prev) => ({
+                    ...prev,
+                    southIndian: { ...prev.southIndian, colorPalette: p.key as SouthIndianConfig['colorPalette'] },
+                  }))
+                }
+                className="text-left rounded-2xl overflow-hidden transition-all"
+                style={{
+                  border: isSelected ? '2px solid var(--accent-main)' : '1px solid var(--border-main)',
+                  boxShadow: isSelected ? '0 0 0 3px var(--accent-bg)' : 'var(--shadow-card)',
+                }}
+              >
+                <div className="h-16 flex items-center justify-center gap-2 px-4" style={{ background: p.bg }}>
+                  {p.swatches.map((color) => (
+                    <div key={color} className="w-7 h-7 rounded-full" style={{ background: color, border: '2px solid rgba(255,255,255,0.2)' }} />
+                  ))}
+                </div>
+                <div className="p-3 a-bg-card flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-semibold a-text-main">{p.name}</p>
+                    <p className="text-xs a-text-muted mt-0.5">{p.tagline}</p>
+                  </div>
+                  {isSelected && (
+                    <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'var(--accent-main)' }}>
+                      <Check size={12} style={{ color: 'var(--bg-main)' }} />
+                    </div>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="text-xs a-text-muted mb-3 transition-colors">Optional: override individual colours with custom hex values.</p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-5">
+          <Field label="Primary" hint="e.g. #8B1A1A">
+            <div className="flex gap-2 items-center">
+              {config.southIndian.customPrimaryColor && (
+                <div className="w-7 h-7 rounded-lg flex-shrink-0 border a-border-main" style={{ background: config.southIndian.customPrimaryColor }} />
+              )}
+              <Input
+                value={config.southIndian.customPrimaryColor}
+                onChange={(v) => setConfig((prev) => ({ ...prev, southIndian: { ...prev.southIndian, customPrimaryColor: v } }))}
+                placeholder="#8B1A1A"
+              />
+            </div>
+          </Field>
+          <Field label="Secondary" hint="e.g. #D4AF37">
+            <div className="flex gap-2 items-center">
+              {config.southIndian.customSecondaryColor && (
+                <div className="w-7 h-7 rounded-lg flex-shrink-0 border a-border-main" style={{ background: config.southIndian.customSecondaryColor }} />
+              )}
+              <Input
+                value={config.southIndian.customSecondaryColor}
+                onChange={(v) => setConfig((prev) => ({ ...prev, southIndian: { ...prev.southIndian, customSecondaryColor: v } }))}
+                placeholder="#D4AF37"
+              />
+            </div>
+          </Field>
+          <Field label="Accent" hint="e.g. #C9902A">
+            <div className="flex gap-2 items-center">
+              {config.southIndian.customAccentColor && (
+                <div className="w-7 h-7 rounded-lg flex-shrink-0 border a-border-main" style={{ background: config.southIndian.customAccentColor }} />
+              )}
+              <Input
+                value={config.southIndian.customAccentColor}
+                onChange={(v) => setConfig((prev) => ({ ...prev, southIndian: { ...prev.southIndian, customAccentColor: v } }))}
+                placeholder="#C9902A"
+              />
+            </div>
+          </Field>
+        </div>
+
+        <Field label="Motif Style">
+          <select
+            value={config.southIndian.motif}
+            onChange={(e) => setConfig((prev) => ({ ...prev, southIndian: { ...prev.southIndian, motif: e.target.value as SouthIndianConfig['motif'] } }))}
+            style={{
+              background: 'var(--bg-card)',
+              color: 'var(--text-main)',
+              border: '1px solid var(--border-main)',
+              borderRadius: '8px',
+              padding: '8px 12px',
+              fontSize: '13px',
+              width: '100%',
+            }}
+          >
+            <option value="kolam">Kolam (geometric)</option>
+            <option value="lotus">Lotus</option>
+            <option value="temple">Temple gopuram</option>
+            <option value="mango">Mango / paisley</option>
+          </select>
+        </Field>
+      </div>
     </div>
   );
 }
@@ -636,6 +787,319 @@ function TravelStep() {
           </Field>
         </div>
       </div>
+
+      {/* ── South Indian Template Settings ── */}
+      <div className="mt-8">
+        <h3 className="text-sm font-semibold a-text-main mb-1 transition-colors">South Indian Template</h3>
+        <p className="text-xs a-text-muted mb-4 transition-colors">These fields appear in the South Indian invitation template.</p>
+        <div className="a-bg-card border a-border-main rounded-xl p-5 transition-colors">
+          <div className="sm:col-span-2">
+            <Field label="Opening Shloka / Blessing" hint="Tamil or Sanskrit — shown in hero and blessings section">
+              <Input
+                value={config.southIndian.shloka}
+                onChange={(v) => setConfig((prev) => ({ ...prev, southIndian: { ...prev.southIndian, shloka: v } }))}
+                placeholder="வாழ்க வளமுடன் | ॐ श्री गणेशाय नमः"
+              />
+            </Field>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
+            <Field label="Hashtag">
+              <Input
+                value={config.southIndian.hashtag}
+                onChange={(v) => setConfig((prev) => ({ ...prev, southIndian: { ...prev.southIndian, hashtag: v } }))}
+                placeholder="#SiddharthWedAnjali"
+              />
+            </Field>
+            <Field label="Instagram URL">
+              <Input
+                value={config.southIndian.instagramUrl}
+                onChange={(v) => setConfig((prev) => ({ ...prev, southIndian: { ...prev.southIndian, instagramUrl: v } }))}
+                placeholder="https://www.instagram.com/..."
+              />
+            </Field>
+            <Field label="Copyright Text">
+              <Input
+                value={config.southIndian.copyrightText}
+                onChange={(v) => setConfig((prev) => ({ ...prev, southIndian: { ...prev.southIndian, copyrightText: v } }))}
+                placeholder="© Made with love 2026"
+              />
+            </Field>
+            <Field label="Sub-Events Info" hint="Shown below the events section header">
+              <Input
+                value={config.southIndian.subEventsDays}
+                onChange={(v) => setConfig((prev) => ({ ...prev, southIndian: { ...prev.southIndian, subEventsDays: v } }))}
+                placeholder="Celebrations across two auspicious days"
+              />
+            </Field>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Palace Step ──────────────────────────────────────────────────────────────
+
+function PalaceStep() {
+  const { config, setConfig } = useWedding();
+  const palace = config.palace;
+
+  const setField = (key: keyof typeof palace) => (val: string) =>
+    setConfig((prev) => ({ ...prev, palace: { ...prev.palace, [key]: val } }));
+
+  const updateEvent = (index: number, field: keyof PalaceEventConfig, value: string) => {
+    setConfig((prev) => {
+      const events = prev.palace.events.map((e, i) => (i === index ? { ...e, [field]: value } : e));
+      return { ...prev, palace: { ...prev.palace, events } };
+    });
+  };
+
+  const addEvent = () => {
+    setConfig((prev) => ({
+      ...prev,
+      palace: {
+        ...prev.palace,
+        events: [
+          ...prev.palace.events,
+          { id: `event-${Date.now()}`, name: '', day: '', date: '', venue: '', time: '', mapUrl: '' },
+        ],
+      },
+    }));
+  };
+
+  const removeEvent = (index: number) => {
+    setConfig((prev) => ({
+      ...prev,
+      palace: { ...prev.palace, events: prev.palace.events.filter((_, i) => i !== index) },
+    }));
+  };
+
+  return (
+    <div>
+      <div className="p-4 mb-5 rounded-xl a-bg-card border a-border-main a-text-muted text-sm flex items-start gap-3 transition-colors">
+        <span className="text-xl leading-none">🏰</span>
+        <p>Configure the Palace template — events, hashtag, logistics and footer details.</p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
+        <Field label="Blessing Text">
+          <Input value={palace.blessing} onChange={setField('blessing')} placeholder="ॐ श्री गणेशाय नम" />
+        </Field>
+        <Field label="Hashtag">
+          <Input value={palace.hashtag} onChange={setField('hashtag')} placeholder="#YourHashtag" />
+        </Field>
+        <div className="sm:col-span-2">
+          <Field label="Invite Text" hint="Shown above couple names">
+            <Input value={palace.inviteText} onChange={setField('inviteText')} placeholder="You to join us in the wedding celebrations of" />
+          </Field>
+        </div>
+        <div className="sm:col-span-2">
+          <Field label="Weather Note">
+            <Input value={palace.weather} onChange={setField('weather')} placeholder="It will be mostly sunny..." />
+          </Field>
+        </div>
+        <div className="sm:col-span-2">
+          <Field label="Hotel Recommendation">
+            <Input value={palace.hotelRecommendation} onChange={setField('hotelRecommendation')} placeholder="We recommend..." />
+          </Field>
+        </div>
+        <div className="sm:col-span-2">
+          <Field label="Parking Info">
+            <Input value={palace.parking} onChange={setField('parking')} placeholder="Valet parking available..." />
+          </Field>
+        </div>
+        <Field label="WhatsApp Number" hint="e.g. 919876543210">
+          <Input value={palace.whatsappNumber} onChange={setField('whatsappNumber')} placeholder="91XXXXXXXXXX" />
+        </Field>
+        <Field label="Instagram URL">
+          <Input value={palace.instagramUrl} onChange={setField('instagramUrl')} placeholder="https://www.instagram.com/..." />
+        </Field>
+        <Field label="Copyright Text">
+          <Input value={palace.copyrightText} onChange={setField('copyrightText')} placeholder="© Your Name 2026" />
+        </Field>
+      </div>
+
+      <h3 className="text-sm font-semibold a-text-main mb-4 mt-2 transition-colors">Events</h3>
+      {palace.events.map((event, i) => (
+        <CardBlock key={event.id} title={`Event ${i + 1}: ${event.name || 'Untitled'}`} onRemove={palace.events.length > 1 ? () => removeEvent(i) : undefined}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
+            <Field label="Event Name">
+              <Input value={event.name} onChange={(v) => updateEvent(i, 'name', v)} placeholder="Mehendi" />
+            </Field>
+            <Field label="Day">
+              <Input value={event.day} onChange={(v) => updateEvent(i, 'day', v)} placeholder="Friday" />
+            </Field>
+            <Field label="Date">
+              <Input value={event.date} onChange={(v) => updateEvent(i, 'date', v)} placeholder="March 9th 2026" />
+            </Field>
+            <Field label="Time">
+              <Input value={event.time} onChange={(v) => updateEvent(i, 'time', v)} placeholder="6pm Onwards" />
+            </Field>
+            <div className="sm:col-span-2">
+              <Field label="Venue">
+                <Input value={event.venue} onChange={(v) => updateEvent(i, 'venue', v)} placeholder="Rambagh, Jaipur" />
+              </Field>
+            </div>
+            <div className="sm:col-span-2">
+              <Field label="Map URL">
+                <Input value={event.mapUrl} onChange={(v) => updateEvent(i, 'mapUrl', v)} placeholder="https://maps.google.com/..." />
+              </Field>
+            </div>
+          </div>
+        </CardBlock>
+      ))}
+      <AddButton onClick={addEvent} label="Add Another Event" />
+    </div>
+  );
+}
+
+// ─── Colour Palette Step ─────────────────────────────────────────────────────
+
+const PALETTE_PRESETS = [
+  {
+    key: 'muhurtham',
+    name: 'Muhurtham Classic',
+    tagline: 'Deep crimson & temple gold',
+    swatches: ['#8B1A1A', '#D4AF37', '#C9902A', '#2D6A4F'],
+    bg: 'linear-gradient(135deg, #0D0705 0%, #2A0A05 100%)',
+  },
+  {
+    key: 'kanjeevaram',
+    name: 'Kanjeevaram Silk',
+    tagline: 'Rich plum & antique gold',
+    swatches: ['#6B2737', '#C8963E', '#E8B86D', '#3A5A40'],
+    bg: 'linear-gradient(135deg, #0A0608 0%, #1F0B14 100%)',
+  },
+  {
+    key: 'temple',
+    name: 'Temple Sunset',
+    tagline: 'Burnt ochre & marigold',
+    swatches: ['#7B3F00', '#FFB347', '#FF8C42', '#386641'],
+    bg: 'linear-gradient(135deg, #080502 0%, #200C02 100%)',
+  },
+  {
+    key: 'peacock',
+    name: 'Peacock Blue',
+    tagline: 'Teal & deep ocean',
+    swatches: ['#003049', '#00B4D8', '#48CAE4', '#2D6A4F'],
+    bg: 'linear-gradient(135deg, #020609 0%, #031220 100%)',
+  },
+] as const;
+
+// ─── Template Step ────────────────────────────────────────────────────────────
+
+function TemplateStep() {
+  const { config } = useWedding();
+  const navigate = useNavigate();
+  const slug = config.footer?.slug || 'siddharth-anjali';
+
+  const templates = [
+    {
+      id: 'elegant',
+      name: 'Elegant',
+      tagline: 'Dark luxury with gold accents',
+      description: 'A timeless, full-screen invitation with rich dark tones, gold typography, countdown timer, venue cards, and love story chapters.',
+      badge: 'Classic',
+      accent: '#D7B538',
+      bg: 'linear-gradient(135deg, #0a0907 0%, #1a1208 60%, #2a1a08 100%)',
+      preview: ['Hero video background', 'Countdown timer', 'Venue cards', 'Love story', 'Gallery'],
+      onClick: () => window.open(`/${slug}`, '_blank'),
+    },
+    {
+      id: '3d',
+      name: '3D Modern',
+      tagline: 'Contemporary with smooth scrolling',
+      description: 'A modern city-style invitation with parallax hero, blessings, events timeline, and RSVP — built with smooth Lenis scrolling.',
+      badge: 'Modern',
+      accent: '#6366f1',
+      bg: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%)',
+      preview: ['Parallax hero', 'Parental blessings', 'Events timeline', 'Couple story', 'RSVP info'],
+      onClick: () => navigate('/3d-preview'),
+    },
+    {
+      id: 'palace',
+      name: 'Palace',
+      tagline: 'Royal Jaipur palace aesthetic',
+      description: 'A lush, ornate palace-style invitation with event cards, things to know, countdown timer, and an Instagram CTA — inspired by Rambagh Palace.',
+      badge: 'Regal',
+      accent: '#E7930088',
+      bg: 'linear-gradient(135deg, #1a0a00 0%, #3d1a00 60%, #5c2800 100%)',
+      preview: ['6 event cards', 'Weather & logistics', 'Countdown', 'Instagram CTA', 'Hashtag'],
+      onClick: () => window.open('/palace', '_blank'),
+    },
+    {
+      id: 'southindian',
+      name: 'South Indian',
+      tagline: 'Parallax · Kolam · Kanjeevaram',
+      description: 'A lush South Indian invitation with parallax hero, animated Kolam dividers, banana leaf event cards, and a Kanjeevaram-inspired colour palette.',
+      badge: 'Heritage',
+      accent: '#D4AF37',
+      bg: 'linear-gradient(135deg, #0D0705 0%, #2A0A05 50%, #1A0A08 100%)',
+      preview: ['Parallax hero', 'Kolam dividers', 'Event cards', 'Love story', 'Countdown'],
+      onClick: () => window.open('/south-indian', '_blank'),
+    },
+  ];
+
+  return (
+    <div>
+      <div className="p-4 mb-6 rounded-xl a-bg-card border a-border-main a-text-muted text-sm flex items-start gap-3 transition-colors">
+        <span className="text-xl leading-none">🎨</span>
+        <p>Choose a template style for your invitation. Click <strong>Preview</strong> to see it live with your entered details.</p>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {templates.map((t) => (
+          <div
+            key={t.id}
+            className="a-bg-card border a-border-main rounded-2xl overflow-hidden transition-all hover:shadow-lg group"
+            style={{ boxShadow: 'var(--shadow-card)' }}
+          >
+            {/* Visual preview thumbnail */}
+            <div
+              className="h-44 flex flex-col items-center justify-center gap-2 relative overflow-hidden"
+              style={{ background: t.bg }}
+            >
+              <span className="text-xs font-bold px-3 py-1 rounded-full absolute top-3 right-3"
+                style={{ background: t.accent + '22', color: t.accent, border: `1px solid ${t.accent}44` }}>
+                {t.badge}
+              </span>
+              <div className="text-center px-4">
+                <div className="font-serif text-2xl mb-1" style={{ color: t.accent }}>
+                  {config.groom || 'Groom'} & {config.bride || 'Bride'}
+                </div>
+                <div className="text-xs opacity-60" style={{ color: '#fff' }}>
+                  {config.date || 'Wedding Date'}
+                </div>
+              </div>
+              <div className="flex gap-1.5 mt-2 flex-wrap justify-center px-4">
+                {t.preview.map((feature) => (
+                  <span key={feature} className="text-xs px-2 py-0.5 rounded-full opacity-70"
+                    style={{ background: 'rgba(255,255,255,0.1)', color: '#fff' }}>
+                    {feature}
+                  </span>
+                ))}
+              </div>
+            </div>
+            {/* Card body */}
+            <div className="p-5">
+              <div className="flex items-start justify-between mb-2">
+                <div>
+                  <h3 className="text-sm font-bold a-text-main">{t.name}</h3>
+                  <p className="text-xs a-text-muted mt-0.5">{t.tagline}</p>
+                </div>
+              </div>
+              <p className="text-xs a-text-light leading-relaxed mb-4">{t.description}</p>
+              <button
+                onClick={t.onClick}
+                className="a-btn a-btn-primary w-full text-xs uppercase tracking-wide"
+                style={{ background: t.accent }}
+              >
+                Preview Template
+                <ChevronRight size={14} />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -650,6 +1114,8 @@ const STEPS = [
   { label: 'Our Story', description: 'Your love story chapters', icon: BookOpen, component: <OurStoryStep /> },
   { label: 'Dress Code', description: 'Attire & colour palette', icon: Shirt, component: <DressCodeStep /> },
   { label: 'Settings', description: 'Links & closing message', icon: PlaneTakeoff, component: <TravelStep /> },
+  { label: 'Palace', description: 'Palace template events & details', icon: Building2, component: <PalaceStep /> },
+  { label: 'Template', description: 'Choose your invitation style', icon: LayoutTemplate, component: <TemplateStep /> },
 ];
 
 // ─── Main Form Layout ─────────────────────────────────────────────────────────
@@ -658,7 +1124,7 @@ export default function FormPage() {
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const navigate = useNavigate();
   const directionRef = useRef(1);
 

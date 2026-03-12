@@ -1,0 +1,39 @@
+@media (max-width: 809.98px) {
+  /* Gallery section */
+  .framer-1lew6c4 { min-height: 60vh; }
+
+  /* ThingsToKnow — let it grow beyond fixed 2268px if needed */
+  .framer-1dnsgee { height: auto !important; min-height: 2268px; }
+
+  /* Footer */
+  .framer-yu00m3 { min-height: 60vh; }
+
+  /* Events board: raise above temple background (z-index:2) + restore clicks */
+  .framer-1ciffqa {
+    position: relative;
+    z-index: 3 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Event cards — responsive with definite height so children's height:100% resolves */
+  .framer-1pcxfo0-container {
+    width: min(322px, 88vw) !important;
+    height: calc(min(322px, 88vw) * 348 / 322) !important;
+    pointer-events: auto !important;
+  }
+
+  /* Car breaker — reduced negative offset */
+  .car-breaker { top: -6rem; margin-bottom: -4rem; }
+
+  /* Carousel edge gradients — narrower */
+  .gallery-edge-left, .gallery-edge-right { width: 2rem !important; }
+
+  /* Map/CTA section — scroll room sized to reach Gallery car divider */
+  .framer-1j9tghe { padding-bottom: 100vh !important; }
+
+  /* Spacer after map section — collapse so Section1 ends at Gallery */
+  .framer-q17vbr { height: 0 !important; padding: 0 !important; }
+
+  /* Things-to-know info grid — fix padding overflow */
+  .framer-11qrzzs { padding: 0 16px !important; overflow: visible !important; }
+}

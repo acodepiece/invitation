@@ -1,7 +1,7 @@
 import FadeUp from './FadeUp';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-
+import coupleImg from "../../assets/img/_ (8).jpeg"
 interface ParallaxImageProps {
   src: string;
 }
@@ -32,7 +32,7 @@ const ParallaxImage = ({ src }: ParallaxImageProps) => {
 export default function Story({
   title = "meet the<br/>bride and groom",
   description = "We are both so delighted that you are able to join us in celebrating what we hope will be one of the happiest days of our lives. The affection shown to us by so many people since our roka has been incredibly moving.",
-  imageSrc = "https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=1000&auto=format&fit=crop"
+  imageSrc = coupleImg
 }: StoryProps) {
   return (
     <section className="py-32 px-6 max-w-5xl mx-auto">

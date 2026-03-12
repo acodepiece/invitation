@@ -43,9 +43,60 @@ export interface FooterConfig {
   slug: string;
 }
 
+export interface PalaceEventConfig {
+  id: string;
+  name: string;
+  day: string;
+  date: string;
+  venue: string;
+  time: string;
+  mapUrl: string;
+}
+
+export interface SouthIndianEventConfig {
+  id: string;
+  name: string;
+  day: string;
+  date: string;
+  venue: string;
+  time: string;
+  description: string;
+  mapUrl: string;
+}
+
+export interface SouthIndianConfig {
+  colorPalette: 'muhurtham' | 'kanjeevaram' | 'temple' | 'peacock';
+  customPrimaryColor: string;
+  customSecondaryColor: string;
+  customAccentColor: string;
+  motif: 'kolam' | 'lotus' | 'temple' | 'mango';
+  shloka: string;
+  subEventsDays: string;
+  hashtag: string;
+  instagramUrl: string;
+  copyrightText: string;
+  events: SouthIndianEventConfig[];
+}
+
+export interface PalaceConfig {
+  blessing: string;
+  inviteText: string;
+  hashtag: string;
+  weather: string;
+  hotelRecommendation: string;
+  parking: string;
+  whatsappNumber: string;
+  instagramUrl: string;
+  copyrightText: string;
+  events: PalaceEventConfig[];
+}
+
 export interface WeddingConfig {
   groom: string;
   bride: string;
+  groomParents: string;
+  brideParents: string;
+  groomFamilyBlessing: string;
   date: string; // ISO date string e.g. "2026-10-25"
   ceremonyTime: string; // e.g. "16:00:00"
   city: string;
@@ -57,11 +108,16 @@ export interface WeddingConfig {
   loveStory: StoryConfig[];
   dresscode: DresscodeConfig;
   footer: FooterConfig;
+  palace: PalaceConfig;
+  southIndian: SouthIndianConfig;
 }
 
 export const defaultConfig: WeddingConfig = {
   groom: 'Siddharth',
   bride: 'Anjali',
+  groomParents: '',
+  brideParents: '',
+  groomFamilyBlessing: '',
   date: '2026-10-25',
   ceremonyTime: '16:00:00',
   city: 'Mahabalipuram',
@@ -166,5 +222,117 @@ export const defaultConfig: WeddingConfig = {
   footer: {
     tagline: 'Made with love — for the beginning of forever',
     slug: 'siddharth-anjali',
+  },
+  palace: {
+    blessing: 'ॐ श्री गणेशाय नम',
+    inviteText: 'You to join us in the wedding celebrations of',
+    hashtag: '#abkan',
+    weather: 'It will be mostly sunny with temperature reaching up to 28 degrees at the venue',
+    hotelRecommendation: 'We recommend the nearby hotel called Bhola Bhawan near the venue for the staff members',
+    parking: 'Valet parking for all our guests will be available at the venue',
+    whatsappNumber: '91XXXXXXXXXX',
+    instagramUrl: 'https://www.instagram.com/',
+    copyrightText: '© Missing Piece 2025',
+    events: [
+      {
+        id: 'mehendi',
+
+        name: 'Mehendi',
+        day: 'Friday',
+        date: 'March 9th 2026',
+        venue: 'Rambagh, Jaipur',
+        time: '6pm Onwards',
+        mapUrl: 'https://maps.google.com/?q=Rambagh+Palace+Jaipur',
+      },
+      {
+        id: 'haldi',
+        name: 'Haldi',
+        day: 'Friday',
+        date: 'March 10th 2026',
+        venue: 'Rambagh, Jaipur',
+        time: '6pm Onwards',
+        mapUrl: 'https://maps.google.com/?q=Rambagh+Palace+Jaipur',
+      },
+      {
+        id: 'cocktail',
+        name: 'Cocktail',
+        day: 'Friday',
+        date: 'March 10th 2026',
+        venue: 'Rambagh, Jaipur',
+        time: '6pm Onwards',
+        mapUrl: 'https://maps.google.com/?q=Rambagh+Palace+Jaipur',
+      },
+      {
+        id: 'engagement',
+        name: 'Engagement',
+        day: 'Friday',
+        date: 'March 11th 2026',
+        venue: 'Rambagh, Jaipur',
+        time: '6pm Onwards',
+        mapUrl: 'https://maps.google.com/?q=Rambagh+Palace+Jaipur',
+      },
+      {
+        id: 'shaadi',
+        name: 'Shaadi',
+        day: 'Friday',
+        date: 'March 12th 2026',
+        venue: 'Rambagh, Jaipur',
+        time: '6pm Onwards',
+        mapUrl: 'https://maps.google.com/?q=Rambagh+Palace+Jaipur',
+      },
+      {
+        id: 'reception',
+        name: 'Reception',
+        day: 'Friday',
+        date: 'March 17th 2026',
+        venue: 'Rambagh, Jaipur',
+        time: '6pm Onwards',
+        mapUrl: 'https://maps.google.com/?q=Rambagh+Palace+Jaipur',
+      },
+    ],
+  },
+  southIndian: {
+    colorPalette: 'muhurtham',
+    customPrimaryColor: '',
+    customSecondaryColor: '',
+    customAccentColor: '',
+    motif: 'kolam',
+    shloka: 'வாழ்க வளமுடன் | ॐ श्री गणेशाय नमः',
+    subEventsDays: 'Celebrations across two auspicious days — 24th & 25th October',
+    hashtag: '#SiddharthWedAnjali',
+    instagramUrl: 'https://www.instagram.com/',
+    copyrightText: '© Made with love 2026',
+    events: [
+      {
+        id: 'nalangu',
+        name: 'Nalangu',
+        day: 'Friday',
+        date: 'October 24th 2026',
+        venue: 'The Beachfront Mandapam',
+        time: '4:00 PM',
+        description: 'A joyful pre-wedding ritual with turmeric, flowers and playful games',
+        mapUrl: "https://maps.google.com/?q=Taj+Fisherman's+Cove",
+      },
+      {
+        id: 'muhurtham',
+        name: 'Muhurtham',
+        day: 'Saturday',
+        date: 'October 25th 2026',
+        venue: 'The Beachfront Mandapam',
+        time: '4:00 PM',
+        description: 'The sacred wedding ceremony under the auspicious hour',
+        mapUrl: "https://maps.google.com/?q=Taj+Fisherman's+Cove",
+      },
+      {
+        id: 'reception',
+        name: 'Reception',
+        day: 'Saturday',
+        date: 'October 25th 2026',
+        venue: 'The Grand Ballroom',
+        time: '7:30 PM',
+        description: 'Dinner, music and celebration — banana leaf feast by the shore',
+        mapUrl: "https://maps.google.com/?q=Taj+Fisherman's+Cove+Ballroom",
+      },
+    ],
   },
 };

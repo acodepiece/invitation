@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-import bg from "../../assets/palace.jpg";
+import bg from "../../assets/temple.jpg"
 interface HeroProps {
   coupleName1?: string;
   coupleName2?: string;

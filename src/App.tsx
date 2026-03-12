@@ -1,22 +1,24 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Routes, Route, useParams, Navigate } from 'react-router-dom';
-import Hero from './components/Hero';
-import CountdownTimer from './components/CountdownTimer';
-import VenueCards from './components/VenueCards';
-import Timeline from './components/Timeline';
-import LoveStory from './components/LoveStory';
+import Hero from './components/elegent/Hero';
+import CountdownTimer from './components/elegent/CountdownTimer';
+import VenueCards from './components/elegent/VenueCards';
+import Timeline from './components/elegent/Timeline';
+import LoveStory from './components/elegent/LoveStory';
 // import DressCode from './components/DressCode';
-import TravelStay from './components/TravelStay';
-import Gallery from './components/Gallery';
+import TravelStay from './components/elegent/TravelStay';
+import Gallery from './components/elegent/Gallery';
 // import RSVPForm from './components/RSVPForm';
-import AudioPlayer from './components/AudioPlayer';
-import Divider from './components/Divider';
-import Footer from './components/Footer';
+import AudioPlayer from './components/elegent/AudioPlayer';
+import Divider from './components/elegent/Divider';
+import Footer from './components/elegent/Footer';
 import AdminPanel from './components/common/AdminPanel';
 import RevealScreen from './components/common/RevealScreen';
 import FormPage from './pages/FormPage';
 import _3DPreviewPage from './pages/3DPreviewPage';
+import PalacePage from './pages/PalacePage';
+import SouthIndianPage from './pages/SouthIndianPage';
 import { useWedding, WeddingProvider } from './context/WeddingContext';
 import './index.css';
 
@@ -113,6 +115,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/siddharth-anjali" replace />} />
         <Route path="/:slug" element={<AppInner />} />
+        <Route path="/palace" element={<PalacePage />} />
+        <Route path="/south-indian" element={<SouthIndianPage />} />
         <Route path="/form" element={<FormPage />} />
         <Route path="/3d-preview" element={<_3DPreviewPage />} />
       </Routes>

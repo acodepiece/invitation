@@ -1,0 +1,67 @@
+/* ============================================================
+   Section 1 — Full CSS Control
+   Controls: backgrounds, layout overrides, mobile design
+   ============================================================ */
+
+/* --- All breakpoints: Section root background fill --- */
+.framer-1fokm58 {
+  background: url('/images/hero.webp') cover / cover no-repeat;
+}
+
+/* --- Desktop (≥1200px) --- */
+@media (min-width: 1200px) {
+  /* room for desktop-specific overrides */
+  .framer-1fokm58 {
+    background-size: 50%;
+    padding-top: 100px;
+  }
+  
+}
+
+/* --- Tablet (810px – 1199px) --- */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  /* room for tablet-specific overrides */
+}
+
+/* --- Mobile (≤809px) --- */
+@media (max-width: 809.98px) {
+  /* Hero container: fill viewport, no white space */
+  .framer-1fokm58 {
+    min-height: 100svh;
+    background: url('/images/hero.webp') center / cover no-repeat;
+  }
+
+  .framer-1dw7z3p {
+    min-height: 100svh;
+  }
+
+  /* Un-hide SSR desktop variant on mobile (Framer hides it by default) */
+  .hidden-111y3eh {
+    display: flex !important;
+  }
+
+  /* Reset stuck Framer animation transforms */
+  .framer-1o4ssdi,
+  .framer-1hhl4i8,
+  .framer-1gkd8xc {
+    transform: none !important;
+  }
+
+  /* Move palace/temple image up to close gap */
+  .framer-wva5fq {
+    transform: translateY(-15vh) !important;
+  }
+
+  /* Scale down 100px name fonts for mobile viewport */
+  .framer-1o4ssdi,
+  .framer-1gkd8xc {
+    --framer-font-size: 52px !important;
+    --framer-line-height: 52px !important;
+  }
+
+  /* Push invite/mantra card down */
+  .framer-1c97cg7 {
+    padding-top: 30vh !important;
+    padding-bottom: 40px !important;
+  }
+}
